@@ -103,7 +103,8 @@ h2:first-of-type { margin-top: 0; }
   margin-bottom: 6px;
 }
 
-input[type='text'] {
+input[type='text'],
+select {
   width: 100%;
   padding: 11px 12px;
   font: inherit;
@@ -115,7 +116,10 @@ input[type='text'] {
   color: var(--ink);
 }
 
-input[type='text']:focus {
+select { font-size: 15px; cursor: pointer; }
+
+input[type='text']:focus,
+select:focus {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
   border-color: transparent;
@@ -254,6 +258,29 @@ tbody tr:last-child th,
 tbody tr:last-child td { border-bottom: none; }
 
 td.hl { color: var(--accent); font-weight: 700; }
+
+td small { color: var(--muted); font-weight: 500; }
+
+table.plain tbody th {
+  position: static;
+  background: transparent;
+  font-weight: 600;
+}
+
+table.plain tbody tr:nth-child(even) th { background: transparent; }
+
+table.plain td:nth-child(2),
+table.plain th:nth-child(2) {
+  text-align: left;
+  color: var(--muted);
+}
+
+table.plain tbody tr.self td,
+table.plain tbody tr.self th {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
 
 table.cmp td,
 table.cmp th { white-space: normal; text-align: left; vertical-align: top; }

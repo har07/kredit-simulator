@@ -5,6 +5,15 @@ flat per bulan**. Halaman statis, tanpa dependency, tanpa build step.
 
 Live: https://har07.github.io/kredit-simulator/
 
+## Fitur
+
+- Kalkulator dengan input nominal bebas (`5.000.000`, `5jt`, `7,5jt`).
+- Pemilih produk: kredit internal plus 7 pembanding (SPayLater, GoPay Later, Kredivo, Akulaku,
+  pinjol, koperasi syariah, KTA bank).
+- Mode banding: pokok dan tenor yang sama dihitung di semua produk yang mendukung tenor itu.
+- Tabel daftar harga 15 nominal × 12 tenor.
+- EIR (bunga/margin efektif per tahun) dihitung dari arus cicilan, bukan sekadar `rate × tenor`.
+
 ## Menjalankan lokal
 
 ES modules tidak bisa dibuka langsung lewat `file://`, jadi perlu server statis:

@@ -12,18 +12,18 @@
 
 <header>
   <h1>Simulasi Kredit Pinjaman</h1>
-  <p class="sub">Margin keuntungan <b>flat per bulan</b> · tenor <b>1–12 bulan</b> · plafon <b>Rp 1 jt – 30 jt</b> · cicilan dibulatkan ke atas per Rp 1.000</p>
-  <div class="rate-strip">
-    <div><div class="t">Tenor 1–6 bulan</div><div class="r">4,5% <span>/ bulan</span></div></div>
-    <div><div class="t">Tenor 7–9 bulan</div><div class="r">4,0% <span>/ bulan</span></div></div>
-    <div><div class="t">Tenor 10–12 bulan</div><div class="r">3,5% <span>/ bulan</span></div></div>
-  </div>
+  <p class="sub" id="subHead"></p>
+  <div class="rate-strip" id="rateStrip"></div>
 </header>
 
 <h2>Hitung cepat</h2>
 <div class="card">
   <div class="calc-row">
-    <div class="field" style="flex:0 1 220px">
+    <div class="field" style="flex:1 1 220px">
+      <label for="produk">Produk</label>
+      <select id="produk"></select>
+    </div>
+    <div class="field" style="flex:0 1 200px">
       <label for="nominal">Nominal pinjaman</label>
       <input id="nominal" type="text" value="5.000.000" inputmode="numeric" autocomplete="off" spellcheck="false">
     </div>
@@ -42,8 +42,8 @@
       <div class="v" id="outTotal">—</div>
     </div>
     <div>
-      <div class="k">Total margin</div>
-      <div class="v" id="outMargin">—</div>
+      <div class="k" id="lblBiaya">Total margin</div>
+      <div class="v" id="outBiaya">—</div>
     </div>
   </div>
   <p class="err" id="err">Nominal tidak dikenali. Contoh: 5000000, 5.000.000, atau 5jt.</p>
@@ -61,7 +61,26 @@
     <tbody id="gridBody"></tbody>
   </table>
 </div>
-<p class="note">Total bayar = cicilan × tenor. Selisih terhadap pinjaman adalah margin keuntungan kotor, belum dikurangi risiko gagal bayar dan biaya operasional.</p>
+<p class="note" id="gridNote">Total bayar = cicilan × tenor. Selisih terhadap pinjaman adalah margin keuntungan kotor, belum dikurangi risiko gagal bayar dan biaya operasional.</p>
+
+<h2>Bandingkan dengan platform lain</h2>
+<div class="tablewrap">
+  <table class="plain">
+    <thead>
+      <tr>
+        <th>Produk</th>
+        <th>Jenis</th>
+        <th>Rate</th>
+        <th>Cicilan / bln</th>
+        <th>Total bayar</th>
+        <th>Biaya</th>
+        <th>EIR / tahun</th>
+      </tr>
+    </thead>
+    <tbody id="cmpBody"></tbody>
+  </table>
+</div>
+<p class="note" id="cmpNote"></p>
 
 <h2>Rumus yang dipakai</h2>
 <div class="card">
