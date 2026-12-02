@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi Kredit Pinjaman</title>
+<meta name="description" content="Simulasi cicilan pinjaman Rp 1 jt - 30 jt, tenor 1-12 bulan, dengan margin keuntungan flat per bulan.">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Simulasi Kredit Pinjaman</h1>
+  <p class="sub">Margin keuntungan <b>flat per bulan</b> · tenor <b>1–12 bulan</b> · plafon <b>Rp 1 jt – 30 jt</b> · cicilan dibulatkan ke atas per Rp 1.000</p>
+  <div class="rate-strip">
+    <div><div class="t">Tenor 1–6 bulan</div><div class="r">4,5% <span>/ bulan</span></div></div>
+    <div><div class="t">Tenor 7–9 bulan</div><div class="r">4,0% <span>/ bulan</span></div></div>
+    <div><div class="t">Tenor 10–12 bulan</div><div class="r">3,5% <span>/ bulan</span></div></div>
+  </div>
+</header>
+
+<h2>Hitung cepat</h2>
+<div class="card">
+  <div class="calc-row">
+    <div class="field" style="flex:0 1 220px">
+      <label for="nominal">Nominal pinjaman</label>
+      <input id="nominal" type="text" value="5.000.000" inputmode="numeric" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label>Tenor</label>
+      <div class="tenors" id="tenors"></div>
+    </div>
+  </div>
+  <div class="result">
+    <div class="big">
+      <div class="k">Cicilan per bulan</div>
+      <div class="v" id="outCicilan">—</div>
+    </div>
+    <div>
+      <div class="k">Total dibayar</div>
+      <div class="v" id="outTotal">—</div>
+    </div>
+    <div>
+      <div class="k">Total margin</div>
+      <div class="v" id="outMargin">—</div>
+    </div>
+  </div>
+  <p class="err" id="err">Nominal tidak dikenali. Contoh: 5000000, 5.000.000, atau 5jt.</p>
+  <p class="note" id="note"></p>
+</div>
+
+<h2>Daftar harga</h2>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-view="cicilan" aria-selected="true">Cicilan / bulan</button>
+  <button class="tab" role="tab" data-view="total" aria-selected="false">Total bayar</button>
+</div>
+<div class="tablewrap">
+  <table>
+    <thead><tr id="gridHead"><th>Pinjaman</th></tr></thead>
+    <tbody id="gridBody"></tbody>
+  </table>
+</div>
+<p class="note">Total bayar = cicilan × tenor. Selisih terhadap pinjaman adalah margin keuntungan kotor, belum dikurangi risiko gagal bayar dan biaya operasional.</p>
+
+<h2>Rumus yang dipakai</h2>
+<div class="card">
+  <div class="formula">
+    cicilan = <b>pokok ÷ tenor</b> + (<b>pokok × margin tenor</b>)<br>
+    total   = pokok + (pokok × margin tenor × tenor)
+  </div>
+  <ul class="tight">
+    <li><b>Margin flat</b>, bukan efektif: keuntungan dihitung dari pokok awal dan tetap sama setiap bulan, sehingga totalnya mudah dihitung dan mudah dijelaskan ke pelanggan. Skema ini setara akad <i>murabahah</i> — harga jual sudah disepakati di awal, tidak berubah sampai lunas.</li>
+    <li><b>4,5% untuk tenor ≤ 6 bulan</b> dipilih karena praktik piutang yang sudah berjalan: 4,0% (Akang Inda), 4,85% (Bi Nengsih), 4,22% (Ibu Acia) — rata-rata ± 4,4% per bulan.</li>
+    <li><b>Tenor lebih panjang, margin per bulan lebih kecil.</b> 7–9 bulan turun ke 4,0% dan 10–12 bulan ke 3,5%, supaya total margin tidak menumpuk: 27% (6 bln), 36% (9 bln), 42% (12 bln).</li>
+    <li><b>Flat ≠ efektif.</b> Karena pokok tidak pernah turun, biaya sebenarnya lebih tinggi dari angka yang dipajang: 4,5% flat setara ± 70% (1 bln) hingga ± 133% (6 bln) per tahun bila dihitung efektif. Pembanding yang jujur antar-pemberi kredit adalah <b>total % dari pokok</b>.</li>
+    <li><b>Posisi margin ini:</b> tenor 6 bulan → 27% total, sekitar 1,7× paylater (2,6% flat = 15,6%) dan tepat separuh plafon pinjol (0,3%/hari ≈ 54%). Tenor 12 bulan → 42% total, dibanding paylater 31% dan plafon pinjol 0,2%/hari ≈ 73%.</li>
+  </ul>
+</div>
+
+<h2>Sampai tenor berapa?</h2>
+<div class="card">
+  <ul class="tight">
+    <li><b>1–6 bulan — zona aman.</b> Tanpa jaminan, pelanggan masih mudah dipantau dan modal cepat berputar.</li>
+    <li><b>7–12 bulan — masih bisa.</b> Syaratkan referensi/penjamin dan riwayat bayar yang bersih. Margin per bulan diturunkan agar total tidak mencekik, tapi risiko gagal bayar tetap terakumulasi lebih lama.</li>
+    <li><b>Di atas 12 bulan — tidak disarankan tanpa agunan.</b> Dua alasan: modal terkunci terlalu lama (Rp 20 jt selama 24 bulan = kehilangan 4–6 kali kesempatan memutar uang), dan tanpa jaminan hampir tidak ada alat penagihan kalau macet.</li>
+    <li><b>Kalau tetap mau &gt; 12 bulan:</b> minta agunan (BPKB/sertifikat) atau uang muka minimal 30%, dan turunkan margin ke ± 2,5–3% per bulan. Di atas 24 bulan, serahkan ke lembaga berizin — perorangan tidak sanggup menanggung risikonya.</li>
+  </ul>
+</div>
+
+<h2>Cara platform besar menentukan angkanya</h2>
+<div class="tablewrap">
+  <table class="cmp">
+    <thead>
+      <tr><th style="width:26%">Jenis pemberi</th><th style="width:19%">Margin flat</th><th>Cara berhitung &amp; biaya lain</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>SPayLater</b></td><td>0% (1 bln)<br>mulai 1,95%/bln</td><td>Margin murni per bulan × tenor, umumnya tanpa biaya admin terpisah. Rate naik-turun mengikuti level akun &amp; riwayat bayar.</td></tr>
+      <tr><td><b>GoPay Later</b></td><td>2% (1×)<br>2%–2,75%/bln</td><td>Cicilan 3× mulai 2%/bln, 6× mulai 2,75%/bln, 12× mulai 2,63%/bln. Rate tidak selalu naik linear dengan tenor.</td></tr>
+      <tr><td><b>Kredivo</b></td><td>2,6%/bln</td><td>Flat 2,6% untuk tenor 3/6/12 bulan, bayar 30 hari 0%. Pinjaman tunai (KrediFazz) memakai rate yang sama.</td></tr>
+      <tr><td><b>Akulaku</b></td><td>2,5%–2,9%/bln</td><td>0% untuk tenor pendek, lalu margin + biaya layanan di muka (Rp0–25 rb) untuk tenor menengah–panjang.</td></tr>
+      <tr><td><b>Pinjol berizin OJK</b></td><td>≤ 0,3%/hari</td><td>Plafon manfaat ekonomi: 0,3%/hari untuk tenor &lt; 6 bulan, 0,2%/hari untuk &gt; 6 bulan (berlaku sejak 1 Jan 2025). Total manfaat ekonomi + denda maksimal 100% pokok.</td></tr>
+      <tr><td><b>Multifinance / koperasi / BPR</b></td><td>1%–2,5%/bln</td><td>Margin flat + provisi 1–3% dipotong di muka + biaya asuransi (kredit kendaraan).</td></tr>
+      <tr><td><b>KTA bank</b></td><td>1%–1,5%/bln</td><td>Rate terendah karena seleksi paling ketat: slip gaji, SLIK bersih, cicilan maks 30–40% penghasilan.</td></tr>
+      <tr><td><b>Koperasi syariah / BMT</b></td><td>1,5%–3%/bln</td><td>Akad murabahah: margin disepakati di awal, nominal cicilan tetap sampai lunas, tanpa denda yang menambah pendapatan (hanya ta'zir/denda sosial).</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="note">Polanya sama di semua lembaga: <b>tentukan margin flat per bulan → kalikan tenor → tambah biaya di muka → pasang denda keterlambatan</b>. Yang membedakan hanya besaran margin dan ketatnya seleksi.</p>
+
+<h2>Aturan main yang perlu disepakati di awal</h2>
+<div class="card">
+  <ul class="tight">
+    <li><b>Batas kemampuan bayar.</b> Standar industri: cicilan maksimal 30–40% penghasilan bulanan. Pelanggan berpenghasilan Rp 5 jt → cicilan maksimal ± Rp 1,75 jt.</li>
+    <li><b>Pelunasan dipercepat.</b> Lembaga besar umumnya tetap menagih margin penuh. Untuk usaha sendiri lebih sehat: sisa pokok + margin 1 bulan, supaya pelanggan loyal balik lagi.</li>
+    <li><b>Denda keterlambatan.</b> Platform memasang 1%/hari (Akulaku, GoPay Later) atau 0,5–1%/hari dengan batas maksimum. Dalam kerangka syariah, denda sebaiknya berupa <i>ta'zir</i> — nominal tetap yang seluruhnya disumbangkan, bukan tambahan pendapatan.</li>
+    <li><b>Uang muka untuk kredit barang.</b> 20–30% dari harga cash. Rumus sama: harga kredit = harga cash × (1 + margin × tenor), uang muka mengurangi pokok yang diangsur.</li>
+    <li><b>Margin khusus.</b> 3%/bulan untuk pelanggan langganan yang selalu lunas tepat waktu; 5,5–6%/bulan untuk pelanggan baru tanpa referensi — setara cara platform menaikkan-turunkan rate berdasarkan skor kredit.</li>
+  </ul>
+</div>
+
+<h2>Titik aman</h2>
+<div class="warn">
+  <b>Margin 4,5%/bulan baru benar-benar untung kalau gagal bayar di bawah ± 4%.</b>
+  Margin 3 bulan = 13,5% dari pokok. Kalau dari 25 pinjaman ada 1 yang macet total (4% dari nilai portofolio), margin tinggal ± 9,5% — masih menutup biaya operasional dan modal yang tertahan. Kalau macet 2 dari 25, margin turun ke ± 5,5%. Jadi penilaian pelanggan (bukan menaikkan margin) adalah kunci utamanya.
+</div>
+
+<footer>
+  Simulasi internal, bukan penawaran produk berizin OJK. Angka rate paylater/multifinance adalah kisaran publik dan bisa berubah sewaktu-waktu — selalu cek simulasi resmi di aplikasi masing-masing. Seluruh angka di halaman ini memakai istilah margin keuntungan (padanan margin tetap/flat pada akad murabahah).
+</footer>
+
+</main>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "kredit-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulasi cicilan kredit: margin keuntungan flat per bulan, tenor 1-12 bulan",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8000"
+  }
+}
